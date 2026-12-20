@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShahClub - Colour Trading, WinGo, Aviator & Slots</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #334155;
+      --accent: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --violet: #8b5cf6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; min-height: 100vh; padding-bottom: 75px; }
+    
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { font-size: 20px; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
+    .brand span { color: #fff; }
+    .wallet-box { background: #0f172a; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--accent); font-weight: 700; font-size: 14px; }
+    
+    /* Container */
+    .container { padding: 14px; }
+    
+    /* Bonus Banner */
+    .banner {
+      background: linear-gradient(135deg, #b45309, #d97706);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.25);
+    }
+    .banner h3 { font-size: 15px; margin-bottom: 4px; }
+    .banner p { font-size: 12px; opacity: 0.95; }
+    .wager-bar { background: rgba(0,0,0,0.3); height: 8px; border-radius: 10px; margin-top: 8px; overflow: hidden; }
+    .wager-fill { background: #10b981; height: 100%; width: 0%; transition: width 0.3s; }
+    .action-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .btn {
+      border: none; border-radius: 10px; padding: 11px; font-weight: 700; font-size: 14px;
+      cursor: pointer; transition: 0.2s; color: #fff;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-deposit { background: var(--green); }
+    .btn-withdraw { background: #3b82f6; }
+    .btn-accent { background: var(--accent); color: #0f172a; }
+    
+    /* Tabs */
+    .section { display: none; }
+    .section.active { display: block; }
+    
+    /* Cards */
+    .card { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 14px; border: 1px solid #334155; }
+    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    
+    /* WinGo */
+    .timer-box { background: #0f172a; padding: 6px 12px; border-radius: 8px; font-weight: 800; color: var(--accent); font-size: 16px; }
+    .color-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 12px 0; }
+    .c-btn { border: none; border-radius: 10px; padding: 12px 6px; font-weight: 700; color: #fff; cursor: pointer; font-size: 13px; }
+    .c-green { background: var(--green); }
+    .c-violet { background: var(--violet); }
+    .c-red { background: var(--red); }
+    .bet-amounts { display: flex; gap: 6px; margin-bottom: 12px; }
+    .amt-btn { flex: 1; background: var(--card-light); border: 1px solid transparent; color: #fff; padding: 7px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 12px; }
+    .amt-btn.selected { border-color: var(--accent); background: #475569; color: var(--accent); }
+    .history-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .dot { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+    
+    /* Aviator */
+    .aviator-screen {
+      background: radial-gradient(circle at bottom left, #3b0764, #0f172a 70%);
+      height: 170px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      border: 1px solid #475569;
+      position: relative;
+    }
+    .multiplier { font-size: 42px; font-weight: 900; color: #fff; }
+    .multiplier.crashed { color: var(--red); }
+    .plane-status { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    
+    /* Slots Grid */
+    .slot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .slot-card {
+      background: linear-gradient(145deg, #334155, #1e293b);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid #475569;
+    }
+    .slot-badge { font-size: 10px; background: var(--accent); color: #0f172a; padding: 2px 6px; border-radius: 4px; font-weight: 800; display: inline-block; margin-bottom: 6px; }
+    .slot-machine { display: flex; justify-content: center; gap: 10px; margin: 14px 0; }
+    .reel {
+      width: 68px; height: 68px; background: #0f172a; border: 2px solid var(--accent);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px;
+    }
+    
+    /* Bottom Nav */
+    nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; background: #1e293b; border-top: 1px solid #334155;
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 0; z-index: 20;
+    }
+    nav button {
+      background: none; border: none; color: var(--muted); font-size: 11px;
+      font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    nav button.active { color: var(--accent); }
+    nav button span { font-size: 18px; }
+    
+    /* Modals */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--card); width: 100%; max-width: 380px; border-radius: 16px; padding: 18px; border: 1px solid #475569; }
+    .modal h3 { margin-bottom: 12px; }
+    .modal label { font-size: 12px; color: var(--muted); display: block; margin: 8px 0 4px; }
+    .modal input, .modal select {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569;
+      background: #0f172a; color: #fff; font-size: 14px;
+    }
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+    
+    /* Toast */
+    #toast {
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+      background: #10b981; color: #fff; padding: 10px 16px; border-radius: 20px;
+      font-size: 13px; font-weight: 700; display: none; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .msg-log { font-size: 12px; color: var(--accent); margin-top: 8px; min-height: 18px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">Shah<span>Club</span></div>
+    <div class="wallet-box">₹<span id="balance">70.00</span></div>
+  </header>
+
+  <div id="toast"></div>
+
+  <div class="container">
+    <!-- Bonus & Wager Banner -->
+    <div class="banner">
+      <h3>🎁 ₹70 Signup Bonus Activated!</h3>
+      <p>1x Wager: ₹<span id="wagered">0</span> / ₹70 completed • Min Withdrawal: ₹100</p>
+      <div class="wager-bar"><div class="wager-fill" id="wagerFill"></div></div>
+    </div>
+
+    <div class="action-btns">
+      <button class="btn btn-deposit" onclick="openModal('depositModal')">+ Deposit</button>
+      <button class="btn btn-withdraw" onclick="openModal('withdrawModal')">Withdraw</button>
+    </div>
+
+    <!-- HOME / LOBBY -->
+    <div id="home" class="section active">
+      <div class="card">
+        <div class="card-title">🔥 Trending Games</div>
+        <div class="slot-grid">
+          <div class="slot-card" onclick="switchTab('wingo')">
+            <div class="slot-badge">COLOUR</div>
+            <div style="font-size:28px;">🟢🟣🔴</div>
+            <div style="font-weight:700;margin-top:6px;">WinGo 30s</div>
+          </div>
+          <div class="slot-card" onclick="switchTab('aviator')">
+            <div class="slot-badge">CRASH</div>
+            <div style="font-size:28px;">✈️</div>
+            <div style="font-weight:700;margin-top:6px;">Aviator</div>
+          </div>
+          <div class="slot-card" onclick="switchTab('slots')">
+            <div class="slot-badge">PG GAMES</div>
+            <div style="font-size:28px;">🐯</div>
+            <div style="font-weight:700;margin-top:6px;">Fortune Tiger</div>
+          </div>
+          <div class="slot-card" onclick="switchTab('slots')">
+            <div class="slot-badge">JILI GAMES</div>
+            <div style="font-size:28px;">🃏</div>
+            <div style="font-weight:700;margin-top:6px;">Super Ace</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📋 Recent Transactions</div>
+        <div id="txList" style="font-size:12px;color:var(--muted);">
+          <div>• Signup Bonus Credited: +₹70.00 (1x Wager)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WINGO -->
+    <div id="wingo" class="section">
+      <div class="card">
+        <div class="card-title">
+          <span>WinGo 30s Colour Trading</span>
+          <span class="timer-box" id="wingoTimer">30s</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);">Bet amount chunein:</div>
+        <div class="bet-amounts" style="margin-top:6px;">
+          <button class="amt-btn selected" onclick="setBet(10, this)">₹10</button>
+          <button class="amt-btn" onclick="setBet(20, this)">₹20</button>
+          <button class="amt-btn" onclick="setBet(50, this)">₹50</button>
+          <button class="amt-btn" onclick="setBet(100, this)">₹100</button>
+        </div>
+        <div class="color-btns">
+          <button class="c-btn c-green" onclick="placeWingoBet('Green')">Green (2x)</button>
+          <button class="c-btn c-violet" onclick="placeWingoBet('Violet')">Violet (4.5x)</button>
+          <button class="c-btn c-red" onclick="placeWingoBet('Red')">Red (2x)</button>
+        </div>
+        <div class="msg-log" id="wingoStatus">Koi bhi colour select karke bet lagayein</div>
+        <div style="margin-top:12px;font-size:12px;color:var(--muted);">Last Results:</div>
+        <div class="history-row" id="wingoHistory"></div>
+      </div>
+    </div>
+
+    <!-- AVIATOR -->
+    <div id="aviator" class="section">
+      <div class="card">
+        <div class="card-title">✈️ Aviator Crash Game</div>
+        <div class="aviator-screen">
+          <div class="multiplier" id="aviatorMult">1.00x</div>
+          <div class="plane-status" id="aviatorStatus">Bet lagakar flight start karein</div>
+        </div>
+        <div class="bet-amounts">
+          <button class="amt-btn selected" onclick="setBet(10, this)">₹10</button>
+          <button class="amt-btn" onclick="setBet(20, this)">₹20</button>
+          <button class="amt-btn" onclick="setBet(50, this)">₹50</button>
+          <button class="amt-btn" onclick="setBet(100, this)">₹100</button>
+        </div>
+        <button class="btn btn-deposit" style="width:100%;" id="aviatorBtn" onclick="toggleAviator()">Bet & Fly</button>
+      </div>
+    </div>
+
+    <!-- SLOTS (PG & JILI) -->
+    <div id="slots" class="section">
+      <div class="card">
+        <div class="card-title">
+          <span id="activeSlotName">PG Games - Fortune Tiger</span>
+          <span class="slot-badge" id="activeSlotProvider">PG</span>
+        </div>
+        <div class="slot-machine">
+          <div class="reel" id="r1">🐯</div>
+          <div class="reel" id="r2">💰</div>
+          <div class="reel" id="r3">7️⃣</div>
+        </div>
+        <button class="btn btn-accent" style="width:100%;" onclick="spinSlot()">SPIN (₹10)</button>
+        <div class="msg-log" id="slotStatus">3 same symbols milne par 5x jackpot! 2 same par 1.5x</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Select Game (PG & Jili)</div>
+        <div class="slot-grid">
+          <div class="slot-card" onclick="selectSlot('Fortune Tiger', 'PG', '🐯')">
+            <div class="slot-badge">PG GAMES</div>
+            <div>🐯 Fortune Tiger</div>
+          </div>
+          <div class="slot-card" onclick="selectSlot('Mahjong Ways', 'PG', '🀄')">
+            <div class="slot-badge">PG GAMES</div>
+            <div>🀄 Mahjong Ways</div>
+          </div>
+          <div class="slot-card" onclick="selectSlot('Super Ace', 'JILI', '🃏')">
+            <div class="slot-badge">JILI GAMES</div>
+            <div>🃏 Super Ace</div>
+          </div>
+          <div class="slot-card" onclick="selectSlot('Golden Empire', 'JILI', '👑')">
+            <div class="slot-badge">JILI GAMES</div>
+            <div>👑 Golden Empire</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deposit Modal -->
+  <div class="modal-bg" id="depositModal">
+    <div class="modal">
+      <h3>Deposit Funds (Demo)</h3>
+      <label>Payment Method</label>
+      <select id="depMethod">
+        <option>UPI (GPay / PhonePe / Paytm)</option>
+        <option>Bank Transfer (IMPS / NEFT)</option>
+      </select>
+      <label>Amount (₹)</label>
+      <input type="number" id="depAmount" value="200" min="100" />
+      <div class="modal-actions">
+        <button class="btn" style="flex:1;background:#475569;" onclick="closeModal('depositModal')">Cancel</button>
+        <button class="btn btn-deposit" style="flex:1;" onclick="processDeposit()">Add Money</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Withdraw Modal -->
+  <div class="modal-bg" id="withdrawModal">
+    <div class="modal">
+      <h3>Withdraw Funds</h3>
+      <p style="font-size:12px;color:var(--accent);margin-bottom:8px;">
+        Min: ₹100 | Wager: ₹<span id="modalWager">0</span>/₹70 (1x)
+      </p>
+      <label>Withdrawal Option</label>
+      <select id="wdMethod">
+        <option>UPI ID (PhonePe / GPay / Paytm)</option>
+        <option>Bank Account (IFSC + Acc No)</option>
+      </select>
+      <label>UPI ID / Bank Account Details</label>
+      <input type="text" id="wdDetails" placeholder="e.g. name@upi or Acc No" />
+      <label>Amount (₹)</label>
+      <input type="number" id="wdAmount" value="100" min="100" />
+      <div class="modal-actions">
+        <button class="btn" style="flex:1;background:#475569;" onclick="closeModal('withdrawModal')">Cancel</button>
+        <button class="btn btn-withdraw" style="flex:1;" onclick="processWithdraw()">Withdraw</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav>
+    <button class="active" onclick="switchTab('home', this)"><span>🏠</span>Lobby</button>
+    <button onclick="switchTab('wingo', this)"><span>🟢</span>WinGo</button>
+    <button onclick="switchTab('aviator', this)"><span>✈️</span>Aviator</button>
+    <button onclick="switchTab('slots', this)"><span>🎰</span>Slots</button>
+  </nav>
+
+  <script>
+    let balance = 70.00;
+    let wagered = 0.00;
+    const wagerRequired = 70.00;
+    let currentBet = 10;
+
+    function updateUI() {
+      document.getElementById('balance').innerText = balance.toFixed(2);
+      document.getElementById('wagered').innerText = wagered.toFixed(0);
+      document.getElementById('modalWager').innerText = wagered.toFixed(0);
+      const pct = Math.min(100, (wagered / wagerRequired) * 100);
+      document.getElementById('wagerFill').style.width = pct + '%';
+    }
+
+    function showToast(msg, color = '#10b981') {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.background = color;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2500);
+    }
+
+    function addTx(text) {
+      const list = document.getElementById('txList');
+      const div = document.createElement('div');
+      div.style.marginTop = '4px';
+      div.innerText = '• ' + text;
+      list.prepend(div);
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) {
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+
+    function setBet(amt, el) {
+      currentBet = amt;
+      el.parentElement.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function processDeposit() {
+      const amt = parseFloat(document.getElementById('depAmount').value);
+      const method = document.getElementById('depMethod').value;
+      if (isNaN(amt) || amt < 10) return showToast('Valid amount daalein', '#ef4444');
+      balance += amt;
+      updateUI();
+      addTx(`Deposit via ${method.split(' ')[0]}: +₹${amt.toFixed(2)}`);
+      closeModal('depositModal');
+      showToast(`₹${amt} added successfully!`);
+    }
+
+    function processWithdraw() {
+      const amt = parseFloat(document.getElementById('wdAmount').value);
+      const details = document.getElementById('wdDetails').value.trim();
+      const method = document.getElementById('wdMethod').value;
+      if (wagered < wagerRequired) return showToast(`Pehle ₹${wagerRequired - wagered} ka 1x wager poora karein!`, '#ef4444');
+      if (isNaN(amt) || amt < 100) return showToast('Minimum withdrawal ₹100 hai!', '#ef4444');
+      if (amt > balance) return showToast('Insufficient balance!', '#ef4444');
+      if (!details) return showToast('UPI ID ya Bank details daalein', '#ef4444');
+
+      balance -= amt;
+      updateUI();
+      addTx(`Withdraw (${method.split(' ')[0]}): -₹${amt.toFixed(2)}`);
+      closeModal('withdrawModal');
+      showToast(`₹${amt} withdrawal request sent!`);
+    }
+
+    // --- WinGo Logic ---
+    let wingoTime = 30;
+    let wingoPending = null;
+    setInterval(() => {
+      wingoTime--;
+      document.getElementById('wingoTimer').innerText = wingoTime + 's';
+      if (wingoTime <= 0) {
+        const rand = Math.random();
+        const result = rand < 0.45 ? 'Green' : (rand < 0.9 ? 'Red' : 'Violet');
+        const colorMap = { Green: '#10b981', Red: '#ef4444', Violet: '#8b5cf6' };
+        const dot = document.createElement('div');
+        dot.className = 'dot';
+        dot.style.background = colorMap[result];
+        dot.innerText = result[0];
+        document.getElementById('wingoHistory').prepend(dot);
+
+        if (wingoPending) {
+          if (wingoPending.color === result) {
+            const mult = result === 'Violet' ? 4.5 : 2;
+            const win = wingoPending.amt * mult;
+            balance += win;
+            showToast(`WinGo Won! +₹${win.toFixed(2)}`);
+            document.getElementById('wingoStatus').innerText = `Result: ${result} — Aap jeet gaye ₹${win.toFixed(2)}!`;
+          } else {
+            document.getElementById('wingoStatus').innerText = `Result: ${result} — Next round try karein.`;
+          }
+          wingoPending = null;
+          updateUI();
+        }
+        wingoTime = 30;
+      }
+    }, 1000);
+
+    function placeWingoBet(color) {
+      if (wingoPending) return showToast('Is round mein bet lag chuki hai!', '#f59e0b');
+      if (balance < currentBet) return showToast('Balance kam hai!', '#ef4444');
+      balance -= currentBet;
+      wagered += currentBet;
+      wingoPending = { color, amt: currentBet };
+      updateUI();
+      document.getElementById('wingoStatus').innerText = `Bet placed: ₹${currentBet} on ${color}`;
+      showToast(`₹${currentBet} placed on ${color}`);
+    }
+
+    // --- Aviator Logic ---
+    let aviatorRunning = false;
+    let aviatorInterval = null;
+    let mult = 1.00;
+    let crashPoint = 2.00;
+
+    function toggleAviator() {
+      const btn = document.getElementById('aviatorBtn');
+      const multEl = document.getElementById('aviatorMult');
+      const statusEl = document.getElementById('aviatorStatus');
+
+      if (!aviatorRunning) {
+        if (balance < currentBet) return showToast('Balance kam hai!', '#ef4444');
+        balance -= currentBet;
+        wagered += currentBet;
+        updateUI();
+
+        aviatorRunning = true;
+        mult = 1.00;
+        crashPoint = +(1.15 + Math.random() * 3.5).toFixed(2);
+        multEl.classList.remove('crashed');
+        btn.innerText = 'Cash Out Now';
+        btn.style.background = '#f59e0b';
+        statusEl.innerText = 'Flight ud rahi hai...';
+
+        aviatorInterval = setInterval(() => {
+          mult += 0.03 * (1 + mult * 0.15);
+          multEl.innerText = mult.toFixed(2) + 'x';
+          if (mult >= crashPoint) {
+            clearInterval(aviatorInterval);
+            aviatorRunning = false;
+            multEl.classList.add('crashed');
+            statusEl.innerText = `Flew Away @ ${crashPoint.toFixed(2)}x`;
+            btn.innerText = 'Bet & Fly';
+            btn.style.background = '#10b981';
+          }
+        }, 100);
+      } else {
+        clearInterval(aviatorInterval);
+        aviatorRunning = false;
+        const win = currentBet * mult;
+        balance += win;
+        updateUI();
+        showToast(`Cashed out! +₹${win.toFixed(2)}`);
+        statusEl.innerText = `Cashed out @ ${mult.toFixed(2)}x (+₹${win.toFixed(2)})`;
+        btn.innerText = 'Bet & Fly';
+        btn.style.background = '#10b981';
+      }
+    }
+
+    // --- Slots Logic ---
+    const symbols = ['🐯', '💰', '7️⃣', '🍒', '👑', '🃏'];
+    function selectSlot(name, provider, icon) {
+      document.getElementById('activeSlotName').innerText = `${provider} Games - ${name}`;
+      document.getElementById('activeSlotProvider').innerText = provider;
+      document.getElementById('r1').innerText = icon;
+      document.getElementById('r2').innerText = icon;
+      document.getElementById('r3').innerText = icon;
+    }
+
+    function spinSlot() {
+      const bet = 10;
+      if (balance < bet) return showToast('Balance kam hai!', '#ef4444');
+      balance -= bet;
+      wagered += bet;
+      updateUI();
+
+      const a = symbols[Math.floor(Math.random() * symbols.length)];
+      const b = symbols[Math.floor(Math.random() * symbols.length)];
+      const c = symbols[Math.floor(Math.random() * symbols.length)];
+      document.getElementById('r1').innerText = a;
+      document.getElementById('r2').innerText = b;
+      document.getElementById('r3').innerText = c;
+
+      if (a === b && b === c) {
+        const win = bet * 5;
+        balance += win;
+        updateUI();
+        document.getElementById('slotStatus').innerText = `🎉 JACKPOT! +₹${win}`;
+        showToast(`Slot Jackpot! +₹${win}`);
+      } else if (a === b || b === c || a === c) {
+        const win = bet * 1.5;
+        balance += win;
+        updateUI();
+        document.getElementById('slotStatus').innerText = `Nice! 2 Match = +₹${win}`;
+      } else {
+        document.getElementById('slotStatus').innerText = 'No match, try again!';
+      }
+    }
+
+    updateUI();
+  </script>
+</body>
+</html>
